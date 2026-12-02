@@ -55,21 +55,19 @@ from markdown import markdown
 from markupsafe import Markup
 from rdflib import RDFS, BNode, IdentifiedNode, Literal, Namespace, URIRef
 from rdflib.collection import Collection
+from rdflib.namespace import DCTERMS, FOAF, SKOS
 from rdflib.query import Result
 from rdflib.term import Identifier, Node
 
 from berlinonline.jinjardf.rdf_environment import RDFEnvironment
 
 LOG = logging.getLogger(__name__)
-DCT = Namespace('http://purl.org/dc/terms/')
-FOAF = Namespace('http://xmlns.com/foaf/0.1/')
 SCHEMA = Namespace('https://schema.org/')
-SKOS = Namespace('http://www.w3.org/2004/02/skos/core#')
 UNTAGGED = 'untagged'
 
 DEFAULT_TITLE_PROPERTIES = [
     RDFS.label,
-    DCT.title,
+    DCTERMS.title,
     FOAF.name,
     SCHEMA.name,
     SKOS.prefLabel,
@@ -80,8 +78,9 @@ the `title()` and `title_any()` filters.
 
 DEFAULT_DESCRIPTION_PROPERTIES = [
     RDFS.comment,
-    DCT.description,
+    DCTERMS.description,
     SCHEMA.description,
+    SKOS.definition
 ]
 """A list of properties that all mean something like 'description' and are used by
 the `description()` and `description_any()` filters.
